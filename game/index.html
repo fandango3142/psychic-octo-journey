@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no"/>
+  <title>Endless Runner</title>
+  <!-- Preload core assets for a faster first draw -->
+  <link rel="manifest" href="manifest.json"/>
+  <link rel="preload" as="image" href="../assets/player.png"/>
+  <link rel="preload" as="image" href="../assets/obstacle.png"/>
+  <link rel="preload" as="image" href="../assets/coin.png"/>
+  <link rel="preload" as="image" href="../assets/parallax_far.png"/>
+  <link rel="preload" as="image" href="../assets/parallax_mid.png"/>
+  <link rel="preload" as="image" href="../assets/parallax_near.png"/>
+  <link rel="stylesheet" href="game.css"/>
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="game-canvas" aria-label="Endless runner game canvas" role="img"></canvas>
+    <!-- Heads‑up display (score, coins, controls) -->
+    <div id="hud" class="hidden" role="status" aria-live="polite">
+      <div id="hud-content">
+        <div class="hud-group">
+          <span id="hud-score" class="hud-label">0</span>
+          <span class="hud-caption">Score</span>
+        </div>
+        <div class="hud-group">
+          <span id="hud-coins" class="hud-label">0</span>
+          <span class="hud-caption">Coins</span>
+        </div>
+        <div class="hud-group" id="hud-timer-group">
+          <span id="hud-timer" class="hud-label">0</span>
+          <span class="hud-caption">Time</span>
+        </div>
+      </div>
+      <div id="hud-controls">
+        <button id="btn-pause" class="hud-btn" aria-label="Pause"></button>
+        <button id="btn-sound" class="hud-btn" aria-label="Mute"></button>
+      </div>
+    </div>
+    <!-- Menu overlay shown on first load -->
+    <div id="menu" class="overlay" role="dialog" aria-modal="true">
+      <div class="panel">
+        <h1 id="menu-title">Endless Runner</h1>
+        <p id="menu-desc">Tap to jump over obstacles and collect coins. How far can you go?</p>
+        <button id="btn-start" class="primary">Start</button>
+        <div id="attempts-info" class="info"></div>
+      </div>
+    </div>
+    <!-- Pause overlay -->
+    <div id="pause-screen" class="overlay hidden" role="dialog" aria-modal="true">
+      <div class="panel">
+        <h2>Paused</h2>
+        <button id="btn-resume" class="primary">Resume</button>
+        <button id="btn-restart" class="secondary">Restart</button>
+      </div>
+    </div>
+    <!-- Game over overlay -->
+    <div id="gameover" class="overlay hidden" role="dialog" aria-modal="true">
+      <div class="panel">
+        <h2>Game Over</h2>
+        <p id="final-score">Score: 0</p>
+        <p id="final-coins">Coins: 0</p>
+        <p id="final-duration">Time: 0s</p>
+        <div id="reward-banner" class="hidden"></div>
+        <h3>Leaderboard</h3>
+        <ol id="leaderboard" class="leaderboard"></ol>
+        <p id="your-best" class="info"></p>
+        <button id="btn-retry" class="primary">Play Again</button>
+      </div>
+    </div>
+  </div>
+  <!-- Load the game script. We avoid using ES modules here because
+       some browsers impose restrictions when loading module scripts
+       from the local filesystem (file://). -->
+  <script src="game.js"></script>
+</body>
+</html>

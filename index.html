@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Endless Runner Demo Host</title>
+  <style>
+    body { font-family: sans-serif; background: #f3f4f6; margin: 0; padding: 0; }
+    h1 { margin: 1rem; }
+    #we-game { margin: 1rem auto; max-width: 400px; border: 1px solid #e5e7eb; }
+  </style>
+</head>
+<body>
+  <h1>Endless Runner Demo</h1>
+  <div id="we-game"></div>
+  <script>
+    // Simple WE.track shim for local testing
+    window.WE = {
+      track: function(name, props) {
+        console.log('[WE.track]', name, props);
+      }
+    };
+    window.WE_GAME = {
+      mountId: 'we-game',
+      url: './game/index.html',
+      campaignId: 'LOCAL-CAMP',
+      userId: 'USER-local',
+      height: 520,
+      eventNamespace: 'we_game.runner',
+      delivery: 'console',
+      originAllow: '', // allow any origin for local
+      customMap: {
+        // Example: rename game_end to session_completed
+        game_end: { name: 'session_completed', enabled: true }
+      }
+    };
+  </script>
+  <script src="./loader/loader.js"></script>
+</body>
+</html>

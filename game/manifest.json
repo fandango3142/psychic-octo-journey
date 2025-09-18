@@ -1,0 +1,44 @@
+{
+  "id": "endless-runner",
+  "version": "1.0.0",
+  "entry": "/game/index.html",
+  "events": [
+    "game_impression",
+    "game_start",
+    "obstacle_hit",
+    "item_collected",
+    "score_tick",
+    "score_reached",
+    "game_pause",
+    "game_resume",
+    "game_end",
+    "reward_offered"
+  ],
+  "assets": {
+    "player": { "type": "image", "path": "/assets/player.png", "w": 128, "h": 128, "replaceable": true },
+    "obstacle": { "type": "image", "path": "/assets/obstacle.png", "w": 128, "h": 128, "replaceable": true },
+    "collectible": { "type": "image", "path": "/assets/coin.png", "w": 96, "h": 96, "replaceable": true },
+    "parallax_far": { "type": "image", "path": "/assets/parallax_far.png", "replaceable": true },
+    "parallax_mid": { "type": "image", "path": "/assets/parallax_mid.png", "replaceable": true },
+    "parallax_near": { "type": "image", "path": "/assets/parallax_near.png", "replaceable": true }
+  },
+  "theme": {
+    "primary": "#0EA5E9",
+    "accent": "#F59E0B",
+    "text": "#FFFFFF",
+    "hudBg": "#000000",
+    "hudAlpha": 0.6,
+    "cornerRadius": 12,
+    "shadow": true
+  },
+  "options": {
+    "doubleJump": false,
+    "sessionSeconds": 60,
+    "attemptsPerDay": 0,
+    "speedBase": 3.2,
+    "speedRamp": 0.0025,
+    "spawnRateObstacle": 1.0,
+    "spawnRateCollectible": 0.6,
+    "thresholds": [100, 250, 500]
+  }
+}
